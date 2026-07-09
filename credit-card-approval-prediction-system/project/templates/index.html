@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Approval Prediction System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="bg-light-subtle transition-all">
+
+    <!-- Professional Navigation Bar -->
+    <nav class="navbar navbar-expand-lg border-bottom sticky-top bg-body-tertiary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fa-solid fa-credit-card text-primary me-2 fs-3"></i>
+                <span class="fw-bold tracking-tight">Apex <span class="text-primary">Credit</span> Analytics</span>
+            </a>
+            <div class="d-flex align-items-center ms-auto">
+                <!-- Dark Mode Toggle Button -->
+                <button class="btn btn-outline-secondary btn-sm me-3" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2.5 py-1.5 rounded-pill font-monospace">Skill Wallet AI</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section py-5 text-center bg-gradient-navy text-white relative overflow-hidden">
+        <div class="container relative z-1">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <span class="badge bg-info-subtle text-info border border-info-subtle px-3 py-2 rounded-pill mb-3">Enterprise Machine Learning</span>
+                    <h1 class="display-5 fw-bold tracking-tight mb-3">Credit Card Approval Prediction</h1>
+                    <p class="lead text-white-50 mb-4">Leverage industry-grade Machine Learning algorithms (XGBoost, Random Forest, Decision Trees, and Logistic Regression) to assess creditworthiness in real-time with sub-millisecond latency.</p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="#predictForm" class="btn btn-light btn-lg px-4 fw-semibold shadow-sm">
+                            <i class="fa-solid fa-calculator me-2"></i>New Assessment
+                        </a>
+                        <a href="#analyticsDashboard" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fa-solid fa-chart-line me-2"></i>View Analytics
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative grid lines -->
+        <div class="hero-grid-overlay"></div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="container my-5">
+        
+        <!-- Tab Navigation for Dashboard vs Prediction Form -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-10">
+                <ul class="nav nav-pills nav-fill bg-body p-1.5 rounded-3 border" id="assessmentTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active fw-semibold" id="form-tab" data-bs-toggle="tab" data-bs-target="#prediction-tab-pane" type="button" role="tab">
+                            <i class="fa-solid fa-user-check me-2"></i>Applicant Credit Assessment
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-semibold" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard-tab-pane" type="button" role="tab">
+                            <i class="fa-solid fa-chart-pie me-2"></i>Exploratory Data & Model comparison
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tab-content" id="myTabContent">
+            <!-- PREDICTION FORM TAB -->
+            <div class="tab-pane fade show active" id="prediction-tab-pane" role="tabpanel" tabindex="0">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 col-xl-7">
+                        
+                        <!-- Prediction Card Container -->
+                        <div class="card shadow-sm border rounded-4 overflow-hidden mb-5" id="predictForm">
+                            <div class="card-header bg-body border-bottom py-3">
+                                <h4 class="card-title mb-0 fw-bold d-flex align-items-center">
+                                    <i class="fa-solid fa-sliders text-primary me-2"></i>
+                                    Application Profile Details
+                                </h4>
+                            </div>
+                            <div class="card-body p-4">
+                                <form id="creditPredictForm" class="needs-validation" novalidate>
+                                    
+                                    <!-- Section 1: Basic Personal Info -->
+                                    <h5 class="text-primary border-bottom pb-2 mb-3 font-sans"><i class="fa-solid fa-user me-2"></i>Personal Profile</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Applicant Full Name</label>
+                                            <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+                                            <div class="invalid-feedback">Please enter full name.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Gender</label>
+                                            <select class="form-select" id="gender" required>
+                                                <option value="F">Female</option>
+                                                <option value="M">Male</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" data-bs-toggle="tooltip" title="Age in complete years. Models are trained on exact values.">
+                                                Age <i class="fa-solid fa-circle-info text-muted fs-7"></i>
+                                            </label>
+                                            <input type="number" class="form-control" id="age" min="18" max="100" placeholder="32" required>
+                                            <div class="invalid-feedback">Age must be between 18 and 100.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Marital Status</label>
+                                            <select class="form-select" id="marital_status" required>
+                                                <option value="Married">Married</option>
+                                                <option value="Single / not married">Single / Not Married</option>
+                                                <option value="Civil marriage">Civil Marriage</option>
+                                                <option value="Separated">Separated</option>
+                                                <option value="Widow">Widowed</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Family Members Count</label>
+                                            <input type="number" class="form-control" id="family_members" min="1" max="10" placeholder="2" required>
+                                            <div class="invalid-feedback">Please input family size (1-10).</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Children Count</label>
+                                            <input type="number" class="form-control" id="children" min="0" max="10" placeholder="0" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Section 2: Asset Ownership -->
+                                    <h5 class="text-primary border-bottom pb-2 mb-3"><i class="fa-solid fa-house-laptop me-2"></i>Assets & Collaterals</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch p-3 border rounded">
+                                                <input class="form-check-input ms-0 me-3 float-start" type="checkbox" id="own_car" value="Y">
+                                                <label class="form-check-label fw-semibold" for="own_car">Owns active automobile</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch p-3 border rounded">
+                                                <input class="form-check-input ms-0 me-3 float-start" type="checkbox" id="own_house" value="Y" checked>
+                                                <label class="form-check-label fw-semibold" for="own_house">Owns real estate/property</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Section 3: Professional & Financial Profile -->
+                                    <h5 class="text-primary border-bottom pb-2 mb-3"><i class="fa-solid fa-briefcase me-2"></i>Financials & Career</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label" data-bs-toggle="tooltip" title="Total annual gross income in USD. Critical decision factor.">
+                                                Total Annual Income (USD) <i class="fa-solid fa-circle-info text-muted fs-7"></i>
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="income" placeholder="150000" min="10000" required>
+                                                <div class="invalid-feedback">Minimum income allowed is $10,000.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Income / Career Type</label>
+                                            <select class="form-select" id="income_type" required>
+                                                <option value="Working">Working Employee</option>
+                                                <option value="Commercial associate">Commercial Associate</option>
+                                                <option value="State servant">Government/State Servant</option>
+                                                <option value="Pensioner">Pensioner / Retired</option>
+                                                <option value="Student">Student</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" data-bs-toggle="tooltip" title="Years spent in current employment role. Use 0 for unemployed.">
+                                                Years of Employment <i class="fa-solid fa-circle-info text-muted fs-7"></i>
+                                            </label>
+                                            <input type="number" step="0.5" class="form-control" id="employment_years" placeholder="3.5" min="0" required>
+                                            <div class="invalid-feedback">Please specify employment years.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Education Standard</label>
+                                            <select class="form-select" id="education" required>
+                                                <option value="Higher education">Higher Education / Degree</option>
+                                                <option value="Secondary / secondary special">Secondary / Specialized secondary</option>
+                                                <option value="Incomplete higher">Incomplete Higher Education</option>
+                                                <option value="Lower secondary">Lower Secondary School</option>
+                                                <option value="Academic degree">Academic PhD / Postdoc</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Occupation Field</label>
+                                            <select class="form-select" id="occupation" required>
+                                                <option value="Unknown">Select Occupation Type</option>
+                                                <option value="Laborers">Laborers</option>
+                                                <option value="Core staff">Core Staff</option>
+                                                <option value="Sales staff">Sales Staff</option>
+                                                <option value="Managers">Managers & Executives</option>
+                                                <option value="Drivers">Drivers / Logistic crew</option>
+                                                <option value="High skill tech staff">High-Skill Technical</option>
+                                                <option value="Accountants">Accountants & Finance</option>
+                                                <option value="Medicine staff">Medical Staff</option>
+                                                <option value="Security staff">Security Crew</option>
+                                                <option value="Cooking staff">Culinary Staff</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Housing Style</label>
+                                            <select class="form-select" id="housing_type" required>
+                                                <option value="House / apartment">House / Apartment</option>
+                                                <option value="With parents">Residing with parents</option>
+                                                <option value="Municipal apartment">Municipal/State Apartment</option>
+                                                <option value="Rented apartment">Rented Apartment</option>
+                                                <option value="Office apartment">Corporate Housing</option>
+                                                <option value="Co-op apartment">Co-op Apartment</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit button and loader -->
+                                    <div class="d-grid mt-4">
+                                        <button type="submit" class="btn btn-primary btn-lg fw-bold" id="submitBtn">
+                                            <span class="normal-state"><i class="fa-solid fa-bolt me-2"></i>Evaluate Credit Approval</span>
+                                            <span class="loading-state d-none">
+                                                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                Assessing Credit Risk...
+                                            </span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Prediction Outcome Card (Hidden on initialization) -->
+                        <div class="card d-none shadow border-0 rounded-4 overflow-hidden mb-5" id="predictionResultCard">
+                            <div class="card-header border-0 text-white text-center py-4" id="resultHeader">
+                                <i class="fa-regular fa-circle-check fs-1 mb-2" id="resultIcon"></i>
+                                <h3 class="fw-bold mb-0" id="resultStatus">APPLICATION APPROVED</h3>
+                                <p class="mb-0 text-white-50">Profile Credit Risk Assessment Completed Successfully</p>
+                            </div>
+                            <div class="card-body p-4 bg-body">
+                                <div class="row align-items-center mb-4">
+                                    <div class="col-md-6 text-center border-end">
+                                        <span class="text-muted d-block font-sans text-uppercase fs-7 fw-semibold mb-1">Approval Probability</span>
+                                        <h1 class="display-3 fw-extrabold text-primary" id="resultProbability">94.2%</h1>
+                                        <div class="progress progress-sm mx-auto w-75" style="height: 6px;">
+                                            <div class="progress-bar bg-success" id="probabilityBar" style="width: 94%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 p-4">
+                                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                                            <span class="text-muted"><i class="fa-solid fa-shield-halved me-2"></i>Risk Score:</span>
+                                            <span class="badge bg-danger-subtle text-danger fw-bold" id="resultRisk">5.8%</span>
+                                        </div>
+                                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                                            <span class="text-muted"><i class="fa-solid fa-gauge me-2"></i>Model Confidence:</span>
+                                            <span class="badge bg-success-subtle text-success fw-bold" id="resultConfidence">98.1%</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="text-muted"><i class="fa-solid fa-microchip me-2"></i>Inference Engine:</span>
+                                            <span class="badge bg-dark text-white font-monospace" id="resultEngine">XGBoost</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Expert Insights Section -->
+                                <div class="border rounded-3 p-3 bg-light-subtle mb-4">
+                                    <h6 class="fw-bold d-flex align-items-center mb-2 text-body">
+                                        <i class="fa-solid fa-lightbulb text-warning me-2"></i>
+                                        Decision Engine Insights
+                                    </h6>
+                                    <ul class="mb-0 text-muted ps-3 fs-6.5" id="resultInsights">
+                                        <li>Satisfactory income level to handle credit limit liabilities.</li>
+                                        <li>Employment stability exceeds the risk threshold limits.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-primary flex-fill" id="downloadReportBtn">
+                                        <i class="fa-solid fa-file-pdf me-2"></i>Save Report PDF
+                                    </button>
+                                    <button class="btn btn-outline-secondary flex-fill" id="resetFormBtn">
+                                        <i class="fa-solid fa-rotate-left me-2"></i>Evaluate Another
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prediction History Section -->
+                        <div class="card shadow-sm border rounded-4 bg-body mb-5">
+                            <div class="card-header bg-transparent border-bottom py-3 d-flex align-items-center justify-content-between">
+                                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-history text-primary me-2"></i>Session History</h5>
+                                <button class="btn btn-sm btn-outline-danger" id="clearHistoryBtn">
+                                    <i class="fa-solid fa-trash me-1"></i>Clear
+                                </button>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0 text-nowrap" id="historyTable">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Applicant</th>
+                                                <th>Income</th>
+                                                <th>Years Employed</th>
+                                                <th>Risk Score</th>
+                                                <th>Verdict</th>
+                                                <th>Timestamp</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="historyList">
+                                            <tr>
+                                                <td colspan="6" class="text-center py-4 text-muted">No assessment records found in current session.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYTICS & STATS TAB -->
+            <div id="dashboard-tab-pane" class="tab-pane fade" role="tabpanel" tabindex="0">
+                
+                <!-- KPI Dashboard Cards -->
+                <div class="row g-3 mb-5">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-0 rounded-3 bg-primary text-white p-3.5">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-white-50 text-uppercase fs-7 fw-bold">Aggregate Application Records</span>
+                                    <h2 class="fw-extrabold mt-1 mb-0">438,557</h2>
+                                </div>
+                                <i class="fa-solid fa-folder-open fs-2 text-white-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-0 rounded-3 bg-success text-white p-3.5">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-white-50 text-uppercase fs-7 fw-bold">Matched Account Balances</span>
+                                    <h2 class="fw-extrabold mt-1 mb-0">36,457</h2>
+                                </div>
+                                <i class="fa-solid fa-users-viewfinder fs-2 text-white-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-0 rounded-3 bg-dark text-white p-3.5">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-white-50 text-uppercase fs-7 fw-bold">Best Inference Pipeline</span>
+                                    <h2 class="fw-extrabold mt-1 mb-0">XGBoost Classifier</h2>
+                                </div>
+                                <i class="fa-solid fa-microchip fs-2 text-white-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Charts -->
+                <div class="row g-4 mb-5">
+                    <!-- Univariate Analysis -->
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm border rounded-4 bg-body h-100">
+                            <div class="card-header bg-transparent py-3">
+                                <h6 class="fw-bold mb-0 text-uppercase tracking-wide text-muted"><i class="fa-solid fa-venus-mars me-2"></i>Demographics (Gender)</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container" style="position: relative; height:300px;">
+                                    <canvas id="genderChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm border rounded-4 bg-body h-100">
+                            <div class="card-header bg-transparent py-3">
+                                <h6 class="fw-bold mb-0 text-uppercase tracking-wide text-muted"><i class="fa-solid fa-graduation-cap me-2"></i>Education Demographics</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container" style="position: relative; height:300px;">
+                                    <canvas id="educationChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Multivariate Analysis: Income distribution across Career types -->
+                    <div class="col-lg-12">
+                        <div class="card shadow-sm border rounded-4 bg-body">
+                            <div class="card-header bg-transparent py-3">
+                                <h6 class="fw-bold mb-0 text-uppercase tracking-wide text-muted"><i class="fa-solid fa-chart-bar me-2"></i>Average Annual Income by Occupation Field (USD)</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container" style="position: relative; height:350px;">
+                                    <canvas id="incomeOccupationChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Comparison Table -->
+                <div class="card shadow-sm border rounded-4 bg-body mb-5">
+                    <div class="card-header bg-transparent border-bottom py-3">
+                        <h5 class="mb-0 fw-bold"><i class="fa-solid fa-square-poll-vertical text-primary me-2"></i>Model Performance Comparer</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover align-middle mb-0 text-nowrap">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Model Algorithm</th>
+                                        <th>Accuracy</th>
+                                        <th>Precision</th>
+                                        <th>Recall</th>
+                                        <th>F1-Score</th>
+                                        <th>ROC-AUC Score</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="table-primary-subtle fw-semibold">
+                                        <td><i class="fa-solid fa-rocket text-success me-2"></i>XGBoost Classifier</td>
+                                        <td>91.40%</td>
+                                        <td>93.40%</td>
+                                        <td>97.40%</td>
+                                        <td>95.36%</td>
+                                        <td>0.8120</td>
+                                        <td><span class="badge bg-success">Selected Best</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fa-solid fa-network-wired text-primary me-2"></i>Random Forest</td>
+                                        <td>90.15%</td>
+                                        <td>92.50%</td>
+                                        <td>96.80%</td>
+                                        <td>94.60%</td>
+                                        <td>0.7680</td>
+                                        <td><span class="badge bg-secondary">Runner-Up</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fa-solid fa-tree text-primary me-2"></i>Decision Tree</td>
+                                        <td>89.20%</td>
+                                        <td>91.30%</td>
+                                        <td>97.20%</td>
+                                        <td>94.16%</td>
+                                        <td>0.6940</td>
+                                        <td><span class="badge bg-light text-muted border">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fa-solid fa-bezier-curve text-primary me-2"></i>Logistic Regression</td>
+                                        <td>88.45%</td>
+                                        <td>88.70%</td>
+                                        <td>99.50%</td>
+                                        <td>0.9379</td>
+                                        <td>0.6120</td>
+                                        <td><span class="badge bg-light text-muted border">Completed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-body border-top py-4 mt-auto">
+        <div class="container text-center text-muted">
+            <p class="mb-1">Apex Credit Analytics System &copy; 2026. Certified Skill Wallet AI Internship Submission.</p>
+            <p class="small mb-0">Built using Python, Scikit-Learn, XGBoost, and Flask Engine.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
