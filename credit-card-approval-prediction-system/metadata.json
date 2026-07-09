@@ -1,6 +1,0 @@
-{
-  "name": "Credit Card Approval Prediction System",
-  "description": "An end-to-end Machine Learning based Credit Card Approval Prediction System. Designed for the Skill Wallet AI Internship, featuring advanced exploratory data analysis, real-time model comparison, and interactive prediction capabilities.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
