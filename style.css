@@ -1,0 +1,145 @@
+/*
+ * Credit Card Approval Prediction System - Custom Styling
+ * Author: UI/UX Designer & Senior AI Architect
+ */
+
+/* Color Variables and Utilities */
+:root {
+    --primary-gradient: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    --navy-gradient: linear-gradient(135deg, #0a192f 0%, #172a45 100%);
+    --card-border-radius: 16px;
+    --transition-speed: 0.3s;
+}
+
+/* Base Adjustments */
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Transition class for smooth theme switching */
+.transition-all {
+    transition: background-color var(--transition-speed) ease, 
+                color var(--transition-speed) ease, 
+                border-color var(--transition-speed) ease;
+}
+
+/* Typography styles */
+.tracking-tight {
+    letter-spacing: -0.025em;
+}
+
+/* Custom Gradients */
+.bg-gradient-navy {
+    background: var(--navy-gradient);
+}
+
+/* Hero Overlay Animation Effects */
+.hero-section {
+    position: relative;
+    box-shadow: inset 0 -10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hero-grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: 0;
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+/* Nav Link adjustments for bootstrap tabs */
+.nav-pills .nav-link {
+    color: var(--bs-body-color);
+    border-radius: 8px;
+    padding: 10px 16px;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--bs-primary);
+    color: #fff !important;
+}
+
+/* Card Improvements */
+.card {
+    border-radius: var(--card-border-radius);
+    border: 1px solid var(--bs-border-color);
+}
+
+.card-header {
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* Form Styling */
+.form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    color: var(--bs-heading-color);
+}
+
+.form-control, .form-select {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--bs-border-color);
+    font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+}
+
+/* Hover scales */
+.btn {
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Progress-bars styling */
+.progress {
+    background-color: var(--bs-secondary-bg);
+    border-radius: 50px;
+}
+
+/* Custom Tooltips */
+.fs-7 {
+    font-size: 0.8rem;
+}
+
+.fs-6.5 {
+    font-size: 0.88rem;
+}
+
+/* Highlight badge */
+.badge {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animated {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
